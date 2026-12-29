@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jancalebcortwar-ops.github.io/cozynet-cafe-alpha/sitemap.xml
