@@ -13,7 +13,7 @@ const pages={}
 pages.index=()=>`
 <section class="hero" id="home"><div class="wrap split">
 <div class="intro">
-<div class="badge">${icon('android')} Open Alpha planned <span>•</span> ${site.version}</div>
+<div class="badge">${icon('android')} Android Open Alpha <span>•</span> ${site.version}</div>
 <h1>CozyNet <em>Cafe</em></h1>
 <h2>Start Small. Dream Big.<br>Build Your Empire.</h2>
 <p>Start with two PCs, welcome customers, manage rentals, hire employees and grow your business in a cozy living neighborhood.</p>
@@ -33,14 +33,14 @@ pages.index=()=>`
 <dialog aria-label="Gameplay gallery"><button aria-label="Close gallery" class="close">${icon('close')}</button><img alt=""><div><button aria-label="Previous screenshot">${icon('back')}</button><output aria-live="polite"></output><button aria-label="Next screenshot">${icon('next')}</button></div></dialog>`
 pages.roadmap=()=>headline('Development roadmap','The road ahead','The development roadmap is subject to change based on testing, player feedback and technical requirements.')+`<div class="map">${site.roadmap.map(([v,title,status])=>`<article class="${status?'done':''}"><small>Alpha v${v}</small><b>${status?'✓ '+status:'Planned'}</b><h2>${title}</h2></article>`).join('')}</div>`
 pages.blog=()=>headline('Dev Blog','Notes from the café','Stories from development, from the first rental to our Android testing plans.')+site.posts.map(({title,intro,body,shot,date,version},i)=>`<details id="story-${i+1}"><summary>${photo(shot,'220px')}<span><small>${version||site.version}${date?' · '+date:''}</small><strong>${title}</strong><span>${intro}</span></span></summary><div class="story">${body.map(p=>'<p>'+p+'</p>').join('')}${i===3?a('index.html#trailer','Watch the trailer →'):''}<h3>Related stories</h3>${[1,2].map(n=>{let j=(i+n)%site.posts.length;return a('#story-'+(j+1),site.posts[j].title)}).join('')}</div></details>`).join('')
-pages.changelog=()=>headline('Changelog','Version history','The Android Open Alpha is in preparation. Google sign-in and cloud recovery still need device testing. Installation may take longer on a first download. See the roadmap for planned updates.')+accordion(site.history.map(([v,title,...lines],i)=>[`Alpha v${v} · ${title}${i?'':' <small>Latest stable</small>'}`,...lines]))
+pages.changelog=()=>headline('Changelog','Version history','Build 173 brings offline play and optional Google sign-in and Cloud Save. Check the Download Center for updates. Installation may take longer on a first download. See the roadmap for planned updates.')+accordion(site.history.map(([v,title,...lines],i)=>[`Alpha v${v} · ${title}${i?'':' <small>Latest stable</small>'}`,...lines]))
 pages.faq=()=>headline('FAQ','Questions about the game','Availability, café management and how to get involved.')+accordion(site.faq)
 const panel=(tag,title,copy,inside)=>headline(tag,title,copy)+'<article class="panel">'+inside+'</article>'
 const email=(subject,label)=>a('mailto:'+site.contact+'?subject='+encodeURIComponent('CozyNet Cafe — '+subject),label,'cta')
 const address=()=>a('mailto:'+site.contact,site.contact)
-pages.alpha=()=>panel('Android · Open Alpha','Help shape the café','Anyone can join when downloads open. No invitation or waiting list. Play offline without a Google account.',`
+pages.alpha=()=>panel('Android · Open Alpha','Help shape the café','Anyone can join. No invitation or waiting list. Play offline without a Google account.',`
 ${photo(4,'750px')}<h2>Your first shift</h2><p>We hope to hear from 5–10 players at first. More are welcome. Check the Download Center for availability before installing.</p>
-<p>Start as a guest. Optional Google sign-in and cloud recovery are in testing. Online services may reach capacity. Alpha updates can change gameplay or lose progress. Keep your local save.</p>
+<p>Start as a guest. Google sign-in and Cloud Save are optional. Access for new external players is still being verified. Online services may reach capacity. Alpha updates can change gameplay or lose progress. Keep your local save.</p>
 <div class="row">${a('downloads.html','Check availability','cta')}${a('feedback/','Give feedback','cta gold')}</div>
 <p>${a('terms.html','Testing terms')} · ${a('privacy/','Privacy policy')}</p>`)
 pages.feedback=()=>panel('Feedback Center','Tell us about your shift','Choose a topic to open your email app. You decide what to send.',`
@@ -84,16 +84,16 @@ pages.downloads=()=>{
  const ready=latest?.available===true
  const steps=installSteps.map(([title,path,body])=>'<li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+path+'"/></svg><div><h3>'+title+'</h3>'+body+'</div></li>').join('')
  return '<div class="release"><small>CozyNet Cafe · Android</small><h1>Download Center</h1>'+
- '<div class="package"><div class="offer"><img width="84" height="84" src="media/icon.png" alt=""><div><h2>'+(ready?'Ready to download':latest?'Downloads paused':'Open Alpha — Coming Soon')+'</h2>'+(latest?'':'<p>Get ready to build and manage your own computer café! The first Open Alpha release is coming soon.</p>')+'<p>Development build · '+esc(site.version)+'</p></div>'+
+ '<div class="package"><div class="offer"><img width="84" height="84" src="media/icon.png" alt=""><div><h2>'+(ready?'Ready to download':latest?'Downloads paused':'Open Alpha — Coming Soon')+'</h2>'+(latest?'':'<p>Get ready to build and manage your own computer café! The first Open Alpha release is coming soon.</p>')+'<p>Open Alpha · '+esc(site.version)+'</p></div>'+
  (ready?a(latest.apk,'Download for Android','cta'):'<button class="cta" disabled>Download for Android</button>')+'</div>'+
  releaseInfo(latest)+'</div><div class="jump">'+a('#install','Installation guide ↓')+a('#update','Updating ↓')+a('#history','Version history ↓')+a('feedback/','Report a Bug','cta')+'</div>'+
- '<section id="install"><small>First visit</small><h2>Install on Android</h2><p>Once a release is available, keep Play Protect on. Wait for the full download. If installation stalls, reopen the verified file from Downloads. Stop if a security warning appears. Never uninstall to fix an update.</p><ol>'+steps+'</ol></section>'+
+ '<section id="install"><small>First visit</small><h2>Install on Android</h2><p>Keep Play Protect on. Wait for the full download. If installation stalls, reopen the verified file from Downloads. Stop if a security warning appears. Never uninstall to fix an update.</p><ol>'+steps+'</ol></section>'+
  '<section id="update"><h2>Update your game</h2><p>Keep the existing app installed. Save your game and use a supported backup if available. Check the release notes for tested upgrade paths. If you cannot back up and your version has not been tested, wait before updating.</p><p>Open the newer official APK and choose <b>Update</b>. Android needs the same package ID and signing identity. Each release must have a higher version code. Keeping progress also depends on compatible save migration.</p><p>If installation fails or your café is missing, stop. Do not uninstall or clear storage. Keep the backup, note both versions and check the feedback page for recovery help. Restore only through a tested recovery method.</p></section>'+
  '<section id="history"><h2>Version history</h2><p>Previous approved releases · Avoid installing an older APK over a newer save.</p>'+
  (past.map(r=>'<details><summary>'+esc(r.version)+' · '+r.date+'</summary>'+releaseInfo(r).replace('Latest approved version','Version')+(r.available===true?a(r.apk,'Download this version','cta'):'Download unavailable')+'</details>').join('')||'<p>No previous approved APKs listed.</p>')+
  a('changelog.html','Read the development changelog →')+'</section></div>'
 }
-pages.privacy=()=>panel('Privacy Policy','Your café and your data','This notice covers the website and the planned Android Open Alpha. Online features are still being tested.',`
+pages.privacy=()=>panel('Privacy Policy','Your café and your data','This notice covers the website and the Android Open Alpha.',`
 <h2>Play offline</h2><p>Guest play saves your café and settings on your device. No Google account is required. Local recovery copies and queued backups may remain on that device. Clearing storage or uninstalling can permanently erase local progress.</p>
 <h2>Optional Google sign-in</h2><p>When you choose Google, Firebase Authentication creates or retrieves a game account. Google and Firebase process your identity, email, display name, profile image if available, account ID and authentication information. The game shows the selected profile so you can check which account you are using. It does not ask for your Google password or inbox access.</p>
 <h2>Cloud Save</h2><p>Signing in checks for an existing save. Choose a backup or restore before syncing. A confirmed backup sends your full café snapshot, including its name and progress, with format, revision, timestamp and checksum to Cloud Firestore in Singapore under your user ID. Optional automatic backups queue after completed game days. Reconnect with the same account to recover progress.</p>

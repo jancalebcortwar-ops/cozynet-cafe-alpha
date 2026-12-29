@@ -4,11 +4,32 @@ const site = {
   contact:"cozynetcafe.support@gmail.com",
   socials: {Facebook:"", YouTube:"", "Google Play":""},
   // Newest first. Set available last, after the checks in RELEASE.md.
-  releases:[{
-    version:"", code:null, channel:"", date:"", android:"",
-    apk:"", bytes:null, sha256:"", changes:[], issues:null,
-    build:"", signatureVerified:false, approved:false, available:false
-  }],
+  releases:[
+  {
+    "version": "Alpha v0.1.6.1",
+    "code": 173,
+    "channel": "Alpha",
+    "date": "2026-12-29",
+    "android": "7.0",
+    "apk": "https://github.com/jancalebcortwar-ops/cozynet-cafe-releases/releases/download/tester-173/CozyNet-Tester-173.apk",
+    "bytes": 59798939,
+    "sha256": "ca35f4a42389ba0046e71f27d1a6b0c377c1f33fb37775f8c84c3e3b2c4be73a",
+    "changes": [
+      "Play offline with local saves.",
+      "Use optional Google sign-in to back up and restore your café."
+    ],
+    "issues": [
+      "Android 7.0 or later on ARM.",
+      "Use the Download Center for updates.",
+      "Cloud capacity is limited. If a simultaneous backup fails, refresh and compare progress before retrying.",
+      "First-time sign-in and Cloud Save for external players are still being verified. If access fails, keep playing locally and report it. Do not clear app data."
+    ],
+    "build": "Tester",
+    "signatureVerified": true,
+    "approved": true,
+    "available": true
+  }
+],
   shots:[
     "Two starter PCs, ready for the morning rush","Ribbon cutting in Sunbeam Village",
     "A peso payment at the cashier","Customers settling in for a rental",
@@ -54,7 +75,7 @@ const site = {
     {title:"Alpha v0.1.6.1 Development Milestone",shot:2,intro:"The journey from registration to opening day has passed owner testing on Android.",body:[
       "The latest stable alpha begins before the first rental. Choose a name, complete the paperwork and install safety equipment. An inspector visits the shop before you cut the ribbon.",
       "Android playtesting led to small changes that matter during a shift. Pending extensions sit above Cashier, the experience bar takes less space and the interior stays bright after sunset.",
-      "The build is now frozen for critical fixes. Preparing a signed Android tester package is a separate step, and downloads are still closed."]},
+      "The build is now frozen for critical fixes. Build 173 is the first Open Alpha release. Use the Download Center for updates."]},
     {title:"Official Cinematic Trailer Reveal",shot:11,intro:"Explore a day in the village in our 82-second announcement trailer.",body:[
       "The opening shot follows the street toward the café sign. Then we move behind the till, across a growing floor of busy computers and back outside as umbrellas appear.",
       "We captured the game in Godot using staged sessions and camera moves created for the trailer. Some shots hide the interface. Others show the actual controls for checkout, placement and banking.",
