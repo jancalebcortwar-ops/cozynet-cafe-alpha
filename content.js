@@ -1,10 +1,35 @@
 // Public configuration. Leave unverified links empty. No secrets belong here.
 const site = {
-  version:"Alpha v0.1.6.1", trailer:"media/Web.mp4", poster:"media/Poster.webp",
+  version:"Alpha v0.1.6.2", trailer:"media/Web.mp4", poster:"media/Poster.webp",
   contact:"cozynetcafe.support@gmail.com",
   socials: {Facebook:"", YouTube:"", "Google Play":""},
   // Newest first. Set available last, after the checks in RELEASE.md.
   releases:[
+  {
+  "version": "Alpha v0.1.6.2",
+  "code": 176,
+  "channel": "Alpha",
+  "date": "2026-12-30",
+  "android": "7.0",
+  "apk": "https://github.com/jancalebcortwar-ops/cozynet-cafe-releases/releases/download/tester-176/CozyNet-Open-Alpha-176.apk",
+  "bytes": 59819558,
+  "sha256": "69e60d26caa8fca808d06342767b0f4c9d1da75a45667539e15ae9cca995b00a",
+  "changes": [
+    "Start with ₱10,000 and two PCs. Eligible existing cafés can claim a one-time ₱5,000 Early Supporter Reward. Reopen it from Daily Rewards.",
+    "Checkout opens automatically when the next customer arrives. You still accept each payment. Customer details and tender stay together, rental extensions have their own panel, and change buttons are larger.",
+    "Try Daily and Weekly Claim All, Shop Alerts, smart camera focus and the Last Saved indicator. Look for clearer dialogue, TIME OUT timers and tutorial guidance.",
+    "Optional problem reports stay on your device until you share them. Monitor meshes use less memory."
+  ],
+  "issues": [
+    "Samsung Galaxy S8 on Android 9 may close unexpectedly. This issue remains open.",
+    "Back up after claiming your reward. Restoring older cloud snapshots can roll back your balance. Duplicate claims cannot be fully prevented across offline devices.",
+    "If a cloud backup conflicts, refresh and compare both saves before retrying. Never clear app data to resolve a conflict."
+  ],
+  "build": "Public",
+  "signatureVerified": true,
+  "approved": true,
+  "available": true
+},
   {
     "version": "Alpha v0.1.6.1",
     "code": 173,
@@ -54,6 +79,7 @@ const site = {
     ["0.2.5","Marketing and Competition"],["0.2.6","Multiple Branches and Headquarters"]
   ],
   history:[
+    ["0.1.6.2", "Build 176 · More room for a third PC", "Start with ₱10,000 and two PCs. Eligible existing cafés can claim a one-time ₱5,000 Early Supporter Reward. Reopen it from Daily Rewards.", "Checkout opens automatically when the next customer arrives. You still accept each payment. Customer details and tender stay together, rental extensions have their own panel, and change buttons are larger.", "Try Daily and Weekly Claim All, Shop Alerts, smart camera focus and the Last Saved indicator. Look for clearer dialogue, TIME OUT timers and tutorial guidance.", "Optional problem reports stay on your device until you share them. Monitor meshes use less memory.", "Samsung Galaxy S8 on Android 9 may close unexpectedly. This issue remains open.", "Back up after claiming your reward. Restoring older cloud snapshots can roll back your balance. Duplicate claims cannot be fully prevented across offline devices."],
     ["0.1.6.1","From Startup to Empire","A guided opening takes you through registration, safety checks and the ribbon cutting. A two-week planner, neighborhood newspaper and bank help you plan ahead.","The latest refinements include exact rental extensions, a compact EXP meter and automatic shop lights."],
     ["0.1.6","Living Community","Returning guests, service medals and neighborhood reputation make visits matter beyond a single day.","Added a business diary, mailbox, daily and weekly goals, and illustrated upgrades."],
     ["0.1.5","Living Business, Printing Services & Expansion","Added document services, supplies and more room to grow.","Later improvements in this series brought staff routines, larger touch controls, individual machine upgrades and manual end-of-day settlement."],
@@ -64,6 +90,7 @@ const site = {
     ["0.1","Visual Foundation","The first 3D shop introduced customers and the rental loop.","Touch controls and local shop name and fabric preferences established the basics."]
   ],
   posts:[
+    {"title": "Build 176 is here", "shot": 1, "intro": "You asked for a more affordable third PC. After permits and safety equipment, a new café can buy a starter bundle and still have ₱4,000 left.", "body": ["Start with ₱10,000 and two PCs. Eligible existing cafés can claim a one-time ₱5,000 Early Supporter Reward. Reopen it from Daily Rewards.", "Checkout opens automatically when the next customer arrives. You still accept each payment. Customer details and tender stay together, rental extensions have their own panel, and change buttons are larger.", "Try Daily and Weekly Claim All, Shop Alerts, smart camera focus and the Last Saved indicator. Look for clearer dialogue, TIME OUT timers and tutorial guidance.", "Optional problem reports stay on your device until you share them. Monitor meshes use less memory.", "Samsung Galaxy S8 on Android 9 may close unexpectedly. This issue remains open."]},
     {title:"Welcome to CozyNet Cafe",shot:12,intro:"A little computer shop finds a home in Sunbeam Village.",body:[
       "A pink car passes the window. A neighbor stops outside. Inside, two empty chairs are waiting for the first customers of the day. This is where your café begins.",
       "We wanted the routine of running a Filipino neighborhood computer shop to feel familiar. You’ll hear requests in Taglish, count change in pesos and learn which regulars keep coming back.",
